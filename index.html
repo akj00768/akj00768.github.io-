@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avinash Kumar - Data Science & Engineering Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --accent-2: #00d4ff;
+            --text: #ccd6f6;
+            --text-dim: #8892b0;
+            --highlight: #e6f1ff;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Animated background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .background::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(100, 255, 218, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+            animation: backgroundMove 20s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-50px, -50px); }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+        
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 50px 0 50px;
+            position: relative;
+            gap: 60px;
+        }
+        
+        .hero-content {
+            flex: 1;
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-image {
+            flex-shrink: 0;
+            animation: fadeInRight 1s ease-out;
+        }
+        
+        .profile-photo {
+            width: 350px;
+            height: 350px;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 20px 60px rgba(100, 255, 218, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .profile-photo:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(100, 255, 218, 0.3);
+        }
+        
+        .hero-greeting {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+        
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 80px;
+            font-weight: 900;
+            color: var(--highlight);
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+        
+        .hero-subtitle {
+            font-size: 45px;
+            color: var(--text-dim);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .hero-description {
+            font-size: 18px;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 50px;
+            line-height: 1.8;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 60px;
+            margin-bottom: 50px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+        
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            color: var(--primary);
+        }
+        
+        .btn:hover::before {
+            left: 0;
+        }
+        
+        .btn-secondary {
+            border-color: var(--text-dim);
+            color: var(--text-dim);
+        }
+        
+        .btn-secondary::before {
+            background: var(--text-dim);
+        }
+        
+        /* Social Links */
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(100, 255, 218, 0.3);
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 20px;
+            transition: all 0.3s;
+            background: rgba(100, 255, 218, 0.05);
+        }
+        
+        .social-link:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.3);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 100px 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--highlight);
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--accent);
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .skill-category {
+            background: var(--secondary);
+            padding: 30px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .skill-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+        
+        .skill-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+        
+        .skill-category:hover::before {
+            width: 100%;
+        }
+        
+        .skill-category h3 {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            padding: 8px 16px;
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--text);
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .skill-tag:hover {
+            background: rgba(100, 255, 218, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Research Section */
+        .research-grid {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .research-paper {
+            background: var(--secondary);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            padding: 35px;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .research-paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--accent-2);
+            transition: height 0.3s;
+        }
+        
+        .research-paper:hover {
+            transform: translateX(10px);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+        
+        .research-paper:hover::before {
+            height: 100%;
+        }
+        
+        .research-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--highlight);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .research-meta {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .research-meta-item {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent-2);
+        }
+        
+        .research-meta-item strong {
+            color: var(--text-dim);
+        }
+        
+        .research-abstract {
+            color: var(--text-dim);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        .research-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .keyword-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 6px 12px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-2);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 40px;
+        }
+        
+        .project-card {
+            background: var(--secondary);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            padding: 40px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 0;
+            background: var(--accent);
+            transition: height 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateX(10px);
+            border-color: rgba(100, 255, 218, 0.3);
+        }
+        
+        .project-card:hover::before {
+            height: 100%;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .project-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--highlight);
+            font-weight: 700;
+        }
+        
+        .project-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent);
+        }
+        
+        .project-client {
+            font-size: 18px;
+            color: var(--accent-2);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .project-description {
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .project-highlights {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .project-highlights li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .project-highlights li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-size: 20px;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .tech-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 6px 12px;
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-2);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+        
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -57px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--primary);
+        }
+        
+        .timeline-company {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--highlight);
+            font-weight: 700;
+        }
+        
+        .timeline-role {
+            font-size: 20px;
+            color: var(--accent-2);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-period {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+        }
+        
+        /* Contact Section */
+        .contact-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .contact-text {
+            font-size: 18px;
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        
+        .contact-item:hover {
+            color: var(--accent);
+        }
+        
+        .contact-icon {
+            font-size: 24px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+            }
+            
+            .profile-photo {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .cta-buttons {
+                justify-content: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .hero {
+                padding: 100px 20px 0 20px;
+            }
+            
+            .hero-title {
+                font-size: 48px;
+            }
+            
+            .hero-subtitle {
+                font-size: 32px;
+            }
+            
+            .profile-photo {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .hero-stats {
+                flex-wrap: wrap;
+                gap: 30px;
+            }
+            
+            section {
+                padding: 60px 20px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">AK</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-content">
+            <div class="hero-greeting">Hi, my name is</div>
+            <h1 class="hero-title">Avinash Kumar</h1>
+            <h2 class="hero-subtitle">Data Science & Engineering</h2>
+            <p class="hero-description">
+                Building the bridge between data engineering and data science. I create scalable data pipelines and cloud-based analytics solutions while developing machine learning capabilities. Specialized in Azure Databricks, Snowflake, and PySpark with a passion for transforming data into predictive insights.
+            </p>
+            
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">4+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5+</span>
+                    <span class="stat-label">Projects Delivered</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Performance Gain</span>
+                </div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="#contact" class="btn">Get In Touch</a>
+                <a href="#research" class="btn btn-secondary">View Research</a>
+            </div>
+            
+            <div class="social-links">
+                <a href="mailto:akj00768@gmail.com" class="social-link" title="Email">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/akj00768" target="_blank" class="social-link" title="LinkedIn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/akj00768/" target="_blank" class="social-link" title="Instagram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="https://t.me/akj00768" target="_blank" class="social-link" title="Telegram">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+        
+        <div class="hero-image">
+            <img src="Pic.jpg" alt="Avinash Kumar" class="profile-photo">
+        </div>
+    </section>
+    
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title fade-in">Technical Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-category fade-in">
+                <h3>Programming & Analytics</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Python</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">PySpark</span>
+                    <span class="skill-tag">Scala</span>
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">NumPy</span>
+                    <span class="skill-tag">Polars</span>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3>Data Science & ML</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Machine Learning</span>
+                    <span class="skill-tag">Statistical Analysis</span>
+                    <span class="skill-tag">Data Modeling</span>
+                    <span class="skill-tag">Predictive Analytics</span>
+                    <span class="skill-tag">Research</span>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3>Data Warehousing</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Snowflake</span>
+                    <span class="skill-tag">Databricks</span>
+                    <span class="skill-tag">Redshift</span>
+                    <span class="skill-tag">Synapse</span>
+                    <span class="skill-tag">Fabric</span>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3>Cloud Platforms</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Azure (ADF, ADLS)</span>
+                    <span class="skill-tag">AWS (Athena)</span>
+                    <span class="skill-tag">Delta Lake</span>
+                    <span class="skill-tag">Cloud Architecture</span>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3>Databases & Tools</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">SQL Server</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">PostgreSQL</span>
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">MS Excel</span>
+                </div>
+            </div>
+            
+            <div class="skill-category fade-in">
+                <h3>Architecture & Patterns</h3>
+                <div class="skill-list">
+                    <span class="skill-tag">Medallion Architecture</span>
+                    <span class="skill-tag">CDC</span>
+                    <span class="skill-tag">ETL/ELT</span>
+                    <span class="skill-tag">Data Orchestration</span>
+                    <span class="skill-tag">Performance Tuning</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Research Section -->
+    <section id="research">
+        <h2 class="section-title fade-in">Research Publications</h2>
+        <div class="research-grid">
+            <div class="research-paper fade-in">
+                <h3 class="research-title">Harnessing Advanced AI for Climate Action: Opportunities, Challenges, and Ethical Imperatives</h3>
+                <div class="research-meta">
+                    <span class="research-meta-item"><strong>Published:</strong> July 2025</span>
+                    <span class="research-meta-item"><strong>Journal:</strong> JETIR (Journal of Emerging Technologies and Innovative Research)</span>
+                    <span class="research-meta-item"><strong>Authors:</strong> Avinash Kumar, Pramod Gill</span>
+                    <span class="research-meta-item"><strong>Paper ID:</strong> JETIR2507355</span>
+                    <span class="research-meta-item"><strong>Impact Factor:</strong> 7.95</span>
+                </div>
+                <p class="research-abstract">
+                    As the global climate crisis intensifies, advanced artificial intelligence (AI) technologies are increasingly recognized as vital tools for mitigating environmental degradation and reducing greenhouse gas emissions. This paper examines the multifaceted opportunities that AI offers in combating climate change through carbon footprint analysis, energy efficiency, precision agriculture, sustainable urban development, and environmental management. The study addresses complex interdisciplinary and infrastructural challenges including substantial energy demands, algorithmic biases, transparency issues, and unequal access to computational resources. We advocate for the development of transparent, inclusive, and energy-efficient AI systems that align with global climate action and sustainability goals.
+                </p>
+                <div class="research-keywords">
+                    <span class="keyword-tag">AI-driven Climate Mitigation</span>
+                    <span class="keyword-tag">Machine Learning for Climate Modeling</span>
+                    <span class="keyword-tag">Ethical AI</span>
+                    <span class="keyword-tag">Sustainable Technology</span>
+                    <span class="keyword-tag">Interdisciplinary AI Applications</span>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a href="https://www.jetir.org/view?paper=JETIR2507355" target="_blank" class="btn" style="display: inline-block; padding: 10px 20px; font-size: 12px;">View Publication</a>
+                </div>
+            </div>
+            
+            <div class="research-paper fade-in">
+                <h3 class="research-title">Leveraging Advanced Artificial Intelligence for Climate Change Mitigation: Exploring Multifaceted Opportunities, Interdisciplinary Challenges, and Ethical Implications</h3>
+                <div class="research-meta">
+                    <span class="research-meta-item"><strong>Published:</strong> 2024/2025</span>
+                    <span class="research-meta-item"><strong>Journal:</strong> IJACEN (International Journal of Advanced Computer Engineering and Networking)</span>
+                    <span class="research-meta-item"><strong>Authors:</strong> Avinash Kumar, et al.</span>
+                    <span class="research-meta-item"><strong>Paper ID:</strong> 22137</span>
+                </div>
+                <p class="research-abstract">
+                    This comprehensive research explores how advanced artificial intelligence can be leveraged to address the global climate crisis. The study investigates AI applications across multiple domains including environmental monitoring, predictive analytics, resource optimization, and sustainable development. We examine both the transformative potential and the inherent challenges of deploying AI for climate change mitigation, including computational costs, ethical considerations, and the need for interdisciplinary collaboration. The research contributes to understanding how AI can be responsibly integrated into climate action strategies while addressing concerns about equity, transparency, and environmental impact of AI systems themselves.
+                </p>
+                <div class="research-keywords">
+                    <span class="keyword-tag">Climate Change</span>
+                    <span class="keyword-tag">Artificial Intelligence</span>
+                    <span class="keyword-tag">Environmental Science</span>
+                    <span class="keyword-tag">Predictive Modeling</span>
+                    <span class="keyword-tag">Sustainability</span>
+                </div>
+                <div style="margin-top: 15px;">
+                    <a href="https://ijacen.iraj.in/paper_detail.php?paper_id=22137" target="_blank" class="btn" style="display: inline-block; padding: 10px 20px; font-size: 12px;">View Publication</a>
+                </div>
+            </div>
+            
+            <!-- Add more research papers as needed -->
+            <div class="research-paper fade-in" style="border: 2px dashed rgba(100, 255, 218, 0.2);">
+                <h3 class="research-title">Future Research & Publications</h3>
+                <p class="research-abstract">
+                    Completed M.Tech in Computer Science & Engineering at MDU Rohtak (2023-2025) in July 2025. My research focused on data science, machine learning, and large-scale data processing. Building on my published work in AI for climate action, I continue exploring the intersection of advanced analytics, cloud computing, and sustainable technology. Open to collaboration on research bridging the gap between data engineering infrastructure and advanced machine learning applications.
+                </p>
+                <div class="research-keywords">
+                    <span class="keyword-tag">Deep Learning</span>
+                    <span class="keyword-tag">Cloud Computing</span>
+                    <span class="keyword-tag">Distributed Systems</span>
+                    <span class="keyword-tag">Real-time Analytics</span>
+                    <span class="keyword-tag">Big Data Processing</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title fade-in">Featured Projects</h2>
+        <div class="projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Supply Chain & Finance Analytics</h3>
+                        <div class="project-client">Kenvue Global & Canada</div>
+                    </div>
+                    <div class="project-date">Jan 2026 - Present</div>
+                </div>
+                <p class="project-description">
+                    Designed and implemented robust ETL pipelines on Azure Databricks to support critical supply chain, sales, and finance analytics for a global consumer health company.
+                </p>
+                <ul class="project-highlights">
+                    <li>Built scalable data processing workflows handling large volumes of shipment, POS, syndicated, inventory, MAPE/bias, OTIF, and financial datasets</li>
+                    <li>Automated daily and weekly data refreshes through scheduled Databricks jobs and multi-task pipelines</li>
+                    <li>Ensured high data freshness, reliability, and quality for downstream business users and reporting</li>
+                    <li>Collaborated with analytics, supply chain, and finance stakeholders to deliver performant data assets</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-badge">Azure Databricks</span>
+                    <span class="tech-badge">PySpark</span>
+                    <span class="tech-badge">SQL</span>
+                    <span class="tech-badge">Databricks Workflows</span>
+                    <span class="tech-badge">ETL</span>
+                </div>
+            </div>
+            
+            <!-- Project 2 -->
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Automated Reporting Pipelines</h3>
+                        <div class="project-client">Coca-Cola United Bottling</div>
+                    </div>
+                    <div class="project-date">Dec 2024 - Dec 2025</div>
+                </div>
+                <p class="project-description">
+                    Developed automated reporting pipelines to support YTD/MTD performance analysis for Coca-Cola United's operations.
+                </p>
+                <ul class="project-highlights">
+                    <li>Designed and optimized Snowflake stored procedures for YTD/MTD aggregations with incremental load and CDC</li>
+                    <li>Automated execution using Snowflake Task Scheduler with daily, weekly, and monthly triggers</li>
+                    <li>Achieved up to 40% performance improvement through query optimization, warehouse tuning, and partitioning</li>
+                    <li>Ensured 99%+ data availability for executive dashboards</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-badge">Snowflake</span>
+                    <span class="tech-badge">SQL</span>
+                    <span class="tech-badge">CDC</span>
+                    <span class="tech-badge">Task Scheduler</span>
+                    <span class="tech-badge">Performance Tuning</span>
+                </div>
+            </div>
+            
+            <!-- Project 3 -->
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">Scalable Data Platform</h3>
+                        <div class="project-client">Bimbo Mexico</div>
+                    </div>
+                    <div class="project-date">May 2024 - Nov 2024</div>
+                </div>
+                <p class="project-description">
+                    Designed and implemented scalable data pipelines using Azure Databricks and Medallion Architecture principles for one of the world's largest baking companies.
+                </p>
+                <ul class="project-highlights">
+                    <li>Extracted data securely from Azure Synapse via Key Vault and processed using PySpark in Azure Notebooks</li>
+                    <li>Loaded outputs into ADLS Gen2 Delta Tables following Bronze, Silver, Gold layers</li>
+                    <li>Built reusable ETL workflows across multiple sources</li>
+                    <li>Automated daily runs using Databricks job scheduling ensuring reliable data delivery</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-badge">Azure Databricks</span>
+                    <span class="tech-badge">PySpark</span>
+                    <span class="tech-badge">Azure Synapse</span>
+                    <span class="tech-badge">Key Vault</span>
+                    <span class="tech-badge">Delta Lake</span>
+                    <span class="tech-badge">ADLS Gen2</span>
+                </div>
+            </div>
+            
+            <!-- Project 4 -->
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">BeagleGPT Analytics Platform</h3>
+                        <div class="project-client">AI-Powered Analytics Assistant</div>
+                    </div>
+                    <div class="project-date">Sep 2023 - Apr 2024</div>
+                </div>
+                <p class="project-description">
+                    Contributed to BeagleGPT, an AI-powered analytics assistant that interprets user queries and generates real-time dashboards.
+                </p>
+                <ul class="project-highlights">
+                    <li>Built dynamic data aggregation pipelines in Snowflake and SQL Server delivering granular insights across Category, Brand, and Channel dimensions</li>
+                    <li>Engineered an automated logging system using Python to track user interactions including query patterns and hit metrics</li>
+                    <li>Automated daily workflows via cron jobs and designed SQL-based reporting layers</li>
+                    <li>Powered BeagleGPT's real-time chart generation and data summaries</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-badge">Snowflake</span>
+                    <span class="tech-badge">SQL Server</span>
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Cron Jobs</span>
+                    <span class="tech-badge">Log Analytics</span>
+                </div>
+            </div>
+            
+            <!-- Project 5 -->
+            <div class="project-card fade-in">
+                <div class="project-header">
+                    <div>
+                        <h3 class="project-title">RGM Data Engineering</h3>
+                        <div class="project-client">Coca-Cola India</div>
+                    </div>
+                    <div class="project-date">Jul 2022 - Aug 2023</div>
+                </div>
+                <p class="project-description">
+                    Led data engineering for the RGM team at Coca-Cola India, optimizing retail sales analytics using data from NIQ across Traditional Trade and Modern Trade channels.
+                </p>
+                <ul class="project-highlights">
+                    <li>Developed robust data wrangling pipelines using Python, Pandas, and NumPy in Jupyter Notebooks</li>
+                    <li>Processed diverse datasets (HHP, RED) from partners like Reliance, Spencer's, Tesco, Flipkart, and Amazon</li>
+                    <li>Automated data ingestion by uploading transformed datasets to SQL Server via BCP</li>
+                    <li>Scheduled recurring workflows using cron jobs ensuring timely weekly and monthly data updates</li>
+                </ul>
+                <div class="project-tech">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">Pandas</span>
+                    <span class="tech-badge">NumPy</span>
+                    <span class="tech-badge">SQL Server</span>
+                    <span class="tech-badge">BCP</span>
+                    <span class="tech-badge">Cron Jobs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2 class="section-title fade-in">Work Experience</h2>
+        <div class="timeline fade-in">
+            <div class="timeline-item">
+                <h3 class="timeline-company">Decision Point - A Latent View Company</h3>
+                <div class="timeline-role">Data Engineer</div>
+                <div class="timeline-period">July 2022 - Present · 3 years 9 months</div>
+                <p class="project-description">
+                    Building scalable data pipelines and cloud analytics solutions for Fortune 500 clients including Coca-Cola, Kellogg, Bimbo, and Kenvue. Successfully delivered 5+ data platform projects across FMCG, supply chain, and retail analytics domains with measurable performance improvements. Developing data science capabilities alongside core engineering work, preparing for transition into advanced analytics and machine learning roles.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title fade-in">Get In Touch</h2>
+        <div class="contact-content fade-in">
+            <p class="contact-text">
+                I'm currently open to exciting opportunities in Data Engineering and Data Science. Whether you have a question, collaboration opportunity, or just want to connect, feel free to reach out!
+            </p>
+            <a href="mailto:akj00768@gmail.com" class="btn">Say Hello</a>
+            
+            <div class="contact-info">
+                <a href="mailto:akj00768@gmail.com" class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    akj00768@gmail.com
+                </a>
+                <a href="https://linkedin.com/in/akj00768" target="_blank" class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="contact-icon">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    LinkedIn
+                </a>
+                <a href="https://www.instagram.com/akj00768/" target="_blank" class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="contact-icon">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                    Instagram
+                </a>
+                <a href="https://t.me/akj00768" target="_blank" class="contact-item">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="contact-icon">
+                        <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                    </svg>
+                    Telegram
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>Designed & Built by Avinash Kumar © 2026</p>
+        <p style="margin-top: 10px;">Data Science & Engineering | Building the Future of Data-Driven Insights</p>
+    </footer>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Add active state to navigation based on scroll position
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--accent)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
